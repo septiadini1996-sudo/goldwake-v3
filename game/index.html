@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>GOLDWAKE: The Banda Run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f0e4c4; --cream:#f7efd6; --ink:#17121c; --mustard:#f2a93b;
+  --teal:#1f8a80; --red:#d4452b; --sea:#14655e;
+  --disp:"Alfa Slab One",serif; --ui:"Barlow Condensed",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0d0a12;height:100%}
+body{font-family:var(--ui);color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:100vh}
+#app{position:relative;width:1280px;height:800px;background:#123c3a;overflow:hidden;flex:0 0 auto}
+/* ---------- top bar ---------- */
+#topbar{position:absolute;top:0;left:0;right:0;height:54px;background:var(--ink);color:var(--cream);
+  display:flex;align-items:center;gap:14px;padding:0 12px;border-bottom:3px solid var(--mustard);z-index:5}
+#topbar h1{font:400 24px var(--disp);color:var(--cream);letter-spacing:.5px;white-space:nowrap}
+#topbar h1 em{font-style:normal;color:var(--mustard)}
+.tbox{background:var(--paper);color:var(--ink);border:2px solid #000;padding:3px 10px 2px;text-align:center;min-width:86px}
+.tbox .k{font:800 10px var(--ui);letter-spacing:1.5px;color:#5a4a2f}
+.tbox .v{font:400 19px var(--disp);line-height:1}
+#stormBox .v{color:var(--red)}
+#multStrip{display:flex;gap:3px;margin-left:auto}
+.mult{font:800 13px var(--ui);letter-spacing:.5px;padding:5px 9px 4px;border:2px solid #4a4258;color:#8d84a0;background:#241d30}
+.mult.on1{background:var(--teal);color:#fff;border-color:#000}
+.mult.on2{background:#2e9e57;color:#fff;border-color:#000}
+.mult.on3{background:var(--mustard);color:var(--ink);border-color:#000}
+.mult.on4{background:var(--red);color:#fff;border-color:#000}
+/* ---------- side panels ---------- */
+aside{position:absolute;top:62px;bottom:108px;width:242px;overflow:auto;scrollbar-width:none;padding-top:2px;z-index:4}
+aside::-webkit-scrollbar{display:none}
+#leftPanel{left:8px}
+#rightPanel{right:8px}
+.paper{background:var(--paper);border:2px solid var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.4);padding:7px 10px 6px;position:relative;margin-bottom:11px}
+.paper h3{font:400 15px var(--disp);letter-spacing:.4px;border-bottom:2px solid var(--ink);padding-bottom:3px;margin-bottom:5px}
+.paper h3 span{float:right;font:800 11px var(--ui);color:#6b5836;letter-spacing:1px;padding-top:3px}
+#goals{list-style:none;font:600 15.5px/1.32 var(--ui)}
+#goals li{display:flex;gap:7px;align-items:baseline}
+#goals li i{font-style:normal;width:15px;text-align:center;flex:0 0 15px}
+#goals li.ok{color:#17685f}
+#goals li.bad{color:var(--red)}
+#mmap{display:block;margin:2px auto 3px;background:#0e4a47;border:2px solid var(--ink)}
+#mapSub{font:800 11.5px var(--ui);letter-spacing:.6px;text-align:center;color:#5a4a2f}
+#radioPanel{background:#1d1626;color:var(--cream);border-color:#000}
+#radioPanel h3{color:var(--mustard);border-color:#4a4258}
+#radioPanel h3 span{color:#9a8fb2}
+#radioLine{font:600 16.5px/1.3 var(--ui);min-height:66px;color:var(--cream)}
+#radioLine b{color:var(--mustard)}
+#goldGrid{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;margin:3px 0 5px}
+#goldGrid .cell{height:9px;border:1px solid rgba(23,18,28,.55);background:rgba(23,18,28,.10)}
+#goldGrid .cell.full{background:var(--mustard);border-color:var(--ink)}
+.row{display:flex;align-items:center;gap:6px;margin:3px 0;font:600 15px var(--ui)}
+.row .l{width:98px;white-space:nowrap;letter-spacing:.4px}
+.row b{font:400 14px var(--disp);margin-left:auto}
+.bar{flex:1;height:10px;border:2px solid var(--ink);background:rgba(23,18,28,.12);position:relative;min-width:56px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--teal)}
+.bar.warn i{background:var(--mustard)} .bar.bad i{background:var(--red)}
+.stepper{display:flex;align-items:center;gap:4px;margin-left:auto}
+.stepper button{width:20px;height:20px;font:800 14px/1 var(--ui);background:var(--ink);color:var(--cream);border:2px solid var(--ink);cursor:pointer;padding:0}
+.stepper button:active{background:var(--mustard);color:var(--ink)}
+.stepper b{font:400 15px var(--disp);min-width:22px;text-align:center}
+.dec{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--cream);
+  border:2px solid var(--ink);padding:5px 8px 4px;margin:4px 0;cursor:pointer;font:600 15px var(--ui);color:var(--ink)}
+.dec:hover{background:#fff3d0}.dec:active{transform:translateY(1px)}
+.dec .key{background:var(--ink);color:var(--mustard);font:400 13px var(--disp);padding:2px 7px}
+.dec .cost{font:800 13px var(--ui);color:var(--red)}
+.dec small{display:block;font:600 12.5px var(--ui);color:#6b5836}
+/* ---------- stage ---------- */
+#stage{position:absolute;left:258px;right:258px;top:62px;bottom:108px;border:2px solid var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.4);background:var(--sea);overflow:hidden}
+#sea{display:block;width:100%;height:100%}
+#toast{position:absolute;top:204px;left:50%;transform:translateX(-50%);font:400 25px var(--disp);color:var(--cream);
+  text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);
+  text-align:center;max-width:70%;transition:opacity .4s;pointer-events:none;z-index:3;opacity:0}
+#legBanner{position:absolute;top:192px;left:50%;transform:translateX(-50%);font:400 15px var(--disp);color:var(--mustard);
+  text-shadow:2px 2px 0 var(--ink);letter-spacing:1px;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;white-space:nowrap}
+/* trading cards */
+#cardsWrap{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(13,10,18,.45);z-index:6;flex-direction:column}
+#cardsTitle{font:400 22px var(--disp);color:var(--cream);text-shadow:2px 2px 0 var(--ink);margin-bottom:12px}
+#cardsTitle span{color:var(--mustard)}
+#cards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.card{width:210px;margin:0;cursor:pointer;padding:14px 12px 0;display:flex;flex-direction:column;background:var(--paper);
+  border:2px solid var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.4);position:relative}
+.card:hover{transform:translateY(-4px)}
+.card h2{font:400 20px var(--disp)}
+.card p{margin:4px 0 10px;flex:1;min-height:56px;font:600 15px/1.3 var(--ui)}
+.card .cost{background:#15101a;color:var(--cream);margin:0 -12px -6px;padding:6px 12px;font:400 16px var(--disp)}
+.card .cost b{color:var(--red)}
+.card .k{position:absolute;top:8px;right:8px;background:var(--ink);color:var(--mustard);font:400 12px var(--disp);padding:2px 6px}
+/* end screen */
+#endWrap{position:absolute;inset:0;display:none;z-index:7;background:rgba(13,10,18,.55);align-items:center;justify-content:center}
+#endCard{width:664px;background:var(--paper);border:3px solid var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.5);padding:16px 20px 14px;position:relative}
+#endCard h2{font:400 25px var(--disp)}
+#endCard h2 span{color:var(--teal)}
+#endSub{font:600 15px var(--ui);color:#6b5836;margin-bottom:8px}
+#endChart{display:block;border:2px solid var(--ink);background:#0e4a47;margin:0 auto 10px}
+#tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.tile{border:2px solid var(--ink);background:var(--cream);padding:5px 8px 4px}
+.tile .k{font:800 10.5px var(--ui);letter-spacing:1.2px;color:#6b5836}
+.tile .v{font:400 20px var(--disp)}
+.legbar{display:flex;align-items:center;gap:8px;font:800 12px var(--ui);letter-spacing:.6px;margin:2px 0}
+.legbar .track{flex:1;height:11px;border:2px solid var(--ink);background:rgba(23,18,28,.10);position:relative}
+.legbar .track i{position:absolute;left:0;top:0;bottom:0;background:var(--mustard)}
+.legbar .val{font:400 13px var(--disp);min-width:52px;text-align:right}
+#gradeStamp{position:absolute;top:58px;right:22px;width:104px;height:104px;border:5px solid var(--teal);border-radius:50%;
+  color:var(--teal);font:400 54px var(--disp);display:flex;align-items:center;justify-content:center;transform:rotate(11deg);
+  background:rgba(240,228,196,.65)}
+#bestStamp{position:absolute;top:14px;right:26px;font:400 15px var(--disp);color:var(--red);border:3px solid var(--red);
+  padding:2px 9px;transform:rotate(6deg);display:none;background:rgba(240,228,196,.8)}
+#endHint{font:600 14px var(--ui);color:#6b5836;text-align:center;margin-top:6px}
+/* ---------- instrument strip ---------- */
+#instruments{position:absolute;left:0;right:0;bottom:0;height:100px;background:var(--ink);color:var(--cream);
+  border-top:3px solid var(--mustard);display:flex;align-items:center;gap:16px;padding:8px 14px 4px;z-index:5}
+#lamps{display:grid;grid-template-columns:repeat(4,auto);gap:4px 12px}
+.lamp{display:flex;align-items:center;gap:5px;font:800 11px var(--ui);letter-spacing:.8px;color:#8d84a0;white-space:nowrap}
+.lamp i{width:11px;height:11px;border-radius:50%;background:#3a3348;border:1px solid #000;flex:0 0 11px}
+.lamp.on{color:var(--cream)}
+.lamp.on i{background:var(--mustard);box-shadow:0 0 7px var(--mustard)}
+.lamp.on.red i{background:var(--red);box-shadow:0 0 7px var(--red)}
+.lamp.on.teal i{background:var(--teal);box-shadow:0 0 7px var(--teal)}
+#gauges{display:flex;gap:14px}
+.gauge{min-width:86px}
+.gauge .k{font:800 10.5px var(--ui);letter-spacing:1.2px;color:#9a8fb2}
+.gauge .v{font:400 21px var(--disp);color:var(--cream)}
+.gauge .v small{font:800 11px var(--ui);color:#9a8fb2}
+.gbar{height:6px;background:#3a3348;margin-top:2px;position:relative}
+.gbar i{position:absolute;left:0;top:0;bottom:0;background:var(--mustard)}
+#sailBox{min-width:170px}
+#sailBox .k{font:800 10.5px var(--ui);letter-spacing:1.2px;color:#9a8fb2}
+#sailSlider{width:170px;accent-color:var(--mustard);height:22px}
+#controlsLine{margin-left:auto;font:600 13.5px var(--ui);color:#9a8fb2;text-align:right;line-height:1.45;max-width:330px}
+#controlsLine b{color:var(--cream)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <h1>GOLDWAKE <em>· THE BANDA RUN</em></h1>
+    <div class="tbox" id="stormBox"><div class="k">STORM IN</div><div class="v" id="stormTime">5:30</div></div>
+    <div class="tbox"><div class="k">LEG</div><div class="v" id="legLabel">1 / 3</div></div>
+    <div id="multStrip">
+      <div class="mult" id="mult1">CALM ×1</div>
+      <div class="mult" id="mult2">SMOOTH ×2</div>
+      <div class="mult" id="mult3">SURGING ×4</div>
+      <div class="mult" id="mult4">ON THE RAIL ×8</div>
+    </div>
+    <div class="tbox"><div class="k">GOLD</div><div class="v" id="goldBox">40</div></div>
+    <div class="tbox"><div class="k">SCORE</div><div class="v" id="scoreBox">0</div></div>
+    <div class="tbox"><div class="k">BEST</div><div class="v" id="bestBox">0</div></div>
+  </header>
+
+  <aside id="leftPanel">
+    <div class="paper">
+      <h3>THE MISSION <span id="missionPct">0 / 6</span></h3>
+      <ul id="goals"></ul>
+    </div>
+    <div class="paper">
+      <h3>CHART <span>ROTATING</span></h3>
+      <canvas id="mmap" width="190" height="190"></canvas>
+      <div id="mapSub">BANDA NEIRA 21.4 NM · WIND FROM THE NORTH</div>
+    </div>
+    <div class="paper" id="radioPanel">
+      <h3>DAENG MAPPA <span>HELMSMAN</span></h3>
+      <div id="radioLine">“All serene, Captain. She answers the helm sweetly.”</div>
+    </div>
+  </aside>
+
+  <aside id="rightPanel">
+    <div class="paper">
+      <h3>THE HOLD <span>GOLD BARS</span></h3>
+      <div id="goldGrid"></div>
+      <div class="row"><span class="l">GOLD ABOARD</span><b id="goldCount">40 BARS</b></div>
+      <div class="row"><span class="l">SHIP'S LOAD</span><div class="bar" id="loadBar"><i></i></div><b id="loadVal">82%</b></div>
+    </div>
+    <div class="paper">
+      <h3>THE SHIP <span id="shipState">SOUND</span></h3>
+      <div class="row"><span class="l">HULL</span><div class="bar" id="hullBar"><i></i></div><b id="hullVal">100%</b></div>
+      <div class="row"><span class="l">WATER IN HOLD</span><div class="bar" id="floodBar"><i></i></div><b id="floodVal">0%</b></div>
+      <div class="row"><span class="l">GUNS PER SIDE</span><b id="gunsVal">3 / 8</b></div>
+      <div class="row"><span class="l">CREW · SAILS</span><span class="stepper"><button data-crew="S" data-d="-1">−</button><b id="crewS">10</b><button data-crew="S" data-d="1">+</button></span></div>
+      <div class="row"><span class="l">CREW · GUNS</span><span class="stepper"><button data-crew="G" data-d="-1">−</button><b id="crewG">8</b><button data-crew="G" data-d="1">+</button></span></div>
+      <div class="row"><span class="l">CREW · PUMPS</span><span class="stepper"><button data-crew="P" data-d="-1">−</button><b id="crewP">6</b><button data-crew="P" data-d="1">+</button></span></div>
+      <div class="row"><span class="l">HANDS FREE</span><b id="crewFree">0</b></div>
+    </div>
+    <div class="paper">
+      <h3>DECISIONS <span>ACT NOW</span></h3>
+      <button class="dec" id="decDump"><span><span class="key">G</span> DUMP GOLD<small>Throw 3 bars overboard — lighten her, lose the heel</small></span><span class="cost">−3 GOLD</span></button>
+      <button class="dec" id="decGun"><span><span class="key">C</span> BUY A GUN<small>One more gun per side, fitted from the ship's chest</small></span><span class="cost">−4 GOLD</span></button>
+      <button class="dec" id="decBribe"><span><span class="key">B</span> BRIBE THE PERAHU<small>Silver tongues: enemies within reach flee for 22 s</small></span><span class="cost">−6 GOLD</span></button>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <canvas id="sea" width="764" height="630"></canvas>
+    <div id="legBanner">LEG 1 — MAKE FOR THE AMBALAU POST</div>
+    <div id="toast"></div>
+    <div id="cardsWrap">
+      <div id="cardsTitle">TRADING POST — <span id="cardsPostName">AMBALAU</span> · CHOOSE ONE REFIT</div>
+      <div id="cards"></div>
+    </div>
+    <div id="endWrap">
+      <div id="endCard">
+        <div id="bestStamp">★ NEW BEST ★</div>
+        <h2 id="endTitle">WHAT HAPPENED <span>— VOYAGE COMPLETE</span></h2>
+        <div id="endSub">The Banda Run, told plain.</div>
+        <canvas id="endChart" width="616" height="212"></canvas>
+        <div id="tiles"></div>
+        <div id="legBars"></div>
+        <div id="gradeStamp">A</div>
+        <div id="endHint">Press <b>R</b> to sail her again.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="instruments">
+    <div id="lamps">
+      <div class="lamp" id="lampHeel"><i></i>HEEL</div>
+      <div class="lamp" id="lampWater"><i></i>WATER IN</div>
+      <div class="lamp" id="lampBecalmed"><i></i>BECALMED</div>
+      <div class="lamp" id="lampPort"><i></i>PORT GUNS</div>
+      <div class="lamp" id="lampStbd"><i></i>STBD GUNS</div>
+      <div class="lamp" id="lampEnemy"><i></i>ENEMY CLOSE</div>
+      <div class="lamp" id="lampSail"><i></i>SAIL %</div>
+      <div class="lamp" id="lampStorm"><i></i>STORM NEAR</div>
+    </div>
+    <div id="gauges">
+      <div class="gauge"><div class="k">SPEED</div><div class="v"><span id="gSpeed">0.0</span> <small>KN</small></div><div class="gbar"><i id="gSpeedBar"></i></div></div>
+      <div class="gauge"><div class="k">HEEL</div><div class="v"><span id="gHeel">0</span> <small>%</small></div><div class="gbar"><i id="gHeelBar"></i></div></div>
+      <div class="gauge"><div class="k">LOAD</div><div class="v"><span id="gLoad">0</span> <small>%</small></div><div class="gbar"><i id="gLoadBar"></i></div></div>
+      <div class="gauge"><div class="k">HULL</div><div class="v"><span id="gHull">100</span> <small>%</small></div><div class="gbar"><i id="gHullBar"></i></div></div>
+      <div class="gauge"><div class="k">WIND</div><div class="v"><span id="gWind">18</span> <small>KN</small></div><div class="gbar"><i id="gWindBar"></i></div></div>
+    </div>
+    <div id="sailBox">
+      <div class="k">SAIL — DRAG OR W / S</div>
+      <input type="range" id="sailSlider" min="0" max="100" value="60">
+    </div>
+    <div id="controlsLine"><b>A/D</b> rudder · <b>W/S</b> sails · <b>Q/E</b> fire port/starboard · <b>G</b> dump gold · <b>C</b> gun · <b>B</b> bribe · <b>1/2/3</b> choose refit · <b>R</b> restart</div>
+  </footer>
+</div>
+
+<script>
+'use strict';
+/* ================= helpers ================= */
+const TAU = Math.PI * 2;
+const clamp = (v,a,b)=> v<a?a : v>b?b : v;
+function angNorm(a){ while(a>Math.PI)a-=TAU; while(a<-Math.PI)a+=TAU; return a; }
+function angDiff(a,b){ return angNorm(a-b); }
+function mulberry32(seed){ let a = seed>>>0; return function(){ a|=0; a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+const gameRng = mulberry32(20261130);
+function fmt(n){ return Math.floor(n).toLocaleString('en-US'); }
+function mmss(s){ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+const COMPASS = ['NORTH','NORTH-EAST','EAST','SOUTH-EAST','SOUTH','SOUTH-WEST','WEST','NORTH-WEST'];
+function compassName(screenAng){ let i = Math.round((((screenAng + Math.PI/2) % TAU) + TAU) % TAU / (Math.PI/4)) % 8; return COMPASS[i]; }
+
+/* ================= world data ================= */
+const WORLD = { w:3300, h:1950 };
+const START = { x:260, y:1560 };
+const DEST  = { x:3000, y:300, r:95, name:'BANDA NEIRA' };
+const POSTS = [
+  { x:1250, y:1080, name:'AMBALAU', full:'AMBALAU TRADING POST' },
+  { x:2150, y:700,  name:'WAIGEO',  full:'WAIGEO TRADING POST' }
+];
+const ROUTE = [ START, {x:900,y:1300}, POSTS[0], {x:1750,y:900}, POSTS[1], {x:2600,y:520}, DEST ];
+const ISLANDS = [
+  { x:620,  y:1710, r:80, name:'KRAAKAL',     cat:'CORAL REEF' },
+  { x:520,  y:1150, r:65, name:'BATU GAJAH',  cat:'ROCK' },
+  { x:1150, y:1420, r:90, name:'PASIR TIMBUL',cat:'SANDBAR' },
+  { x:1080, y:760,  r:60, name:'PULAU KECIL', cat:'ISLET' },
+  { x:1560, y:1180, r:85, name:'TERUMBUK',    cat:'CORAL REEF' },
+  { x:1900, y:560,  r:70, name:'BATU HITAM',  cat:'ROCK' },
+  { x:2050, y:1010, r:75, name:'PULAU DAUN',  cat:'ISLET' },
+  { x:2380, y:350,  r:65, name:'KARANG LUAR', cat:'CORAL REEF' },
+  { x:2400, y:880,  r:80, name:'GOSONG',      cat:'SANDBAR' },
+  { x:2780, y:760,  r:60, name:'BATU PECAH',  cat:'ROCK' },
+  { x:2920, y:120,  r:55, name:'PULAU BURUNG',cat:'ISLET' },
+  { x:1650, y:1560, r:95, name:'KARANG DALAM',cat:'CORAL REEF' }
+];
+const ENEMY_TYPES = {
+  voc:    { name:'VOC GALLEY',    hull:95, speed:92,  pow:7, color:'#8a3324' },
+  perahu: { name:'PIRATE PERAHU', hull:48, speed:128, pow:4, color:'#3c2a4d' }
+};
+const SPAWN_TIMES = [14, 42, 78, 118, 162, 210, 262, 312];
+const CARD_POOL = [
+  { name:'CAULK & TAR',      desc:'Hot pitch and oakum. The hull is patched and sound again.', cost:9,  apply(){ P.hull = Math.min(100, P.hull + 25); } },
+  { name:'COPPER SHEATHING', desc:'A copper skin below the waterline. She slips along 8% faster.', cost:8, apply(){ G.speedBoost *= 1.08; } },
+  { name:'EXTRA GUNS',       desc:'One more gun per side, run out and loaded. Broader broadsides.', cost:11, apply(){ P.gunsSide = Math.min(8, P.gunsSide + 1); } },
+  { name:'PUMP DRILL',       desc:'The pump crews drill until their arms burn. Pumps work 40% harder.', cost:7, apply(){ G.pumpBoost *= 1.4; } },
+  { name:'SEASONED GUNNERS', desc:'Veterans of three campaigns. Reloads come 25% faster.', cost:8, apply(){ G.reloadBoost *= 0.75; } },
+  { name:'FAIR-WIND GLASS',  desc:'The barometer settles. The wind holds steady for 45 seconds.', cost:7, apply(){ G.windHold = 45; } },
+  { name:'DOUBLE RATIONS',   desc:'Full bellies, loud songs. Every station works 15% better.', cost:10, apply(){ G.crewBoost *= 1.15; } },
+  { name:'SPARE CANVAS',     desc:'Fresh sails bent on. They draw harder in any wind.', cost:8, apply(){ G.speedBoost *= 1.05; } }
+];
+const GOALS = [
+  'Arrive at Banda Neira',
+  'Deliver at least 30 gold bars intact',
+  'Sink 2 ships',
+  'Call at 2 trading posts',
+  'No grounding on the reefs',
+  'Arrive before the storm'
+];
+const LEG_NAMES = ['MAKE FOR THE AMBALAU POST','CROSS TO THE WAIGEO POST','RUN FOR BANDA NEIRA'];
+
+/* ================= dom ================= */
+const $ = id => document.getElementById(id);
+const sea = $('sea'), sctx = sea.getContext('2d');
+const mmap = $('mmap'), mctx = mmap.getContext('2d');
+const endChart = $('endChart'), ectx = endChart.getContext('2d');
+const HY0 = 74, HY1 = 186, SEA_SCALE = 0.30;
+
+/* ================= audio (v3: WebAudio sfx) ================= */
+let AC = null;
+function sfx(f, d, type, vol){
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+    o.type = type;
+    o.frequency.setValueAtTime(f, t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(30, f * 0.3), t + d);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(t + d);
+  }catch(e){ /* no audio — sail on */ }
+}
+
+/* ================= state ================= */
+let G, P, enemies, parts;
+function storedBest(){ try{ return parseInt(localStorage.getItem('goldwake-best') || '0', 10) || 0; }catch(e){ return 0; } }
+function saveBest(v){ try{ localStorage.setItem('goldwake-best', String(v)); }catch(e){} }
+
+function resetGame(){
+  G = {
+    t: 0, timeLeft: 330, score: 0, phase: 'sail', over: false, win: false,
+    leg: 0, legScores: [0,0,0], legStartScore: 0,
+    windDir: Math.PI/2 + 0.5,           /* wind blows toward (screen angle); starts south-easterly flow */
+    windFrom: Math.PI/2 + 0.5 - Math.PI,
+    windTarget: Math.PI/2 + 0.5, windSpeed: 18, windTimer: 9, windHold: 0,
+    spawnIdx: 0, sunk: 0, postsCalled: 0, postsSeen: [false,false], groundings: 0,
+    cleanTurns: 0, shake: 0, mult: 1, multName: 'CALM',
+    speedBoost: 1, pumpBoost: 1, reloadBoost: 1, crewBoost: 1,
+    turnAccum: 0, turnTimer: 0, turnCool: 0, turnFloodMark: 0,
+    toastMsg: '', toastT: 0, legBannerT: 2.6,
+    radioMsg: '', radioKey: '', radioT: 0,
+    events: { sinks: [], grounds: [] },
+    cardsOffered: [], cardPost: -1,
+    bestBefore: storedBest(), finalScore: 0, grade: 'D',
+    shot: false, autopilot: false, warp: 1,
+    path: [ { x: START.x, y: START.y } ]
+  };
+  P = {
+    x: START.x, y: START.y,
+    h: Math.atan2(1300 - START.y, 900 - START.x),
+    speed: 0, sail: 0.6, heel: 0, flood: 0, hull: 100,
+    gold: 40, crewS: 10, crewG: 8, crewP: 6, gunsSide: 3,
+    rlL: 0, rlR: 0, flashL: 0, flashR: 0, boardT: 0
+  };
+  enemies = [];
+  parts = [];
+  $('cardsWrap').style.display = 'none';
+  $('endWrap').style.display = 'none';
+  setToast('THE BANDA RUN — GOLD FOR BALLAST, SPEED FOR LIFE', 3.2);
+  setRadio('start');
+}
+function loadOf(){ return (P.gold + P.gunsSide * 2 * 3) / 60; }   /* spec load: (gold + guns×3)/60, guns counted per side pair */
+function reloadTime(){ return Math.max(1.6, 5.2 * (8 / Math.max(1, P.crewG)) * G.reloadBoost / G.crewBoost); }
+function polarFactor(){
+  const d = Math.abs(angDiff(P.h, G.windDir));
+  const pts = [[0,0.82],[0.6,0.95],[1.35,1.0],[2.2,0.72],[2.8,0.35],[Math.PI,0.12]];
+  for(let i=1;i<pts.length;i++){
+    if(d <= pts[i][0]){
+      const [x0,y0] = pts[i-1], [x1,y1] = pts[i];
+      return y0 + (y1-y0) * (d-x0)/(x1-x0);
+    }
+  }
+  return 0.12;
+}
+function multFromHeel(){
+  if(P.heel >= 0.75) return [8,'ON THE RAIL'];
+  if(P.heel >= 0.55) return [4,'SURGING'];
+  if(P.heel >= 0.30) return [2,'SMOOTH'];
+  return [1,'CALM'];
+}
+
+/* ================= feedback: toast + radio ================= */
+function setToast(msg, dur){ G.toastMsg = msg; G.toastT = dur || 2.4; const el = $('toast'); el.textContent = msg; el.style.opacity = 1; }
+const RADIO = {
+  start:   '“All serene, Captain. Forty bars below, and <b>Banda Neira</b> over the horizon.”',
+  heel:    '“She heels hard, Captain — ease the sheets, or the sea comes in to visit.”',
+  rail:    '“ON THE RAIL, Captain! Glorious — and one gust from a swim!”',
+  water:   '“Water in the hold! Hands to the pumps, and lively about it!”',
+  enemy:   '“Sail ho! She means us harm, Captain. Guns are loaded.”',
+  board:   '“They are alongside — they are after the gold! Beat them off!”',
+  post:    '“Trading post ahead, Captain. A refit now is worth two later.”',
+  turn:    '“Clean turn, Captain! The crew are grinning fit to split.”',
+  ground:  '“We touched, Captain! Off — get her off before she breaks her back!”',
+  sink:    '“DOWN SHE GOES! Mark it, Captain — and fish out their strongbox.”',
+  leg2:    '“First post astern. The middle sea is empty and honest, Captain.”',
+  leg3:    '“Last leg, Captain. I can smell the nutmeg of Banda Neira.”',
+  storm:   '“That black wall astern is the storm, Captain. Run. RUN.”',
+  calm:    '“Becalmed, Captain. The gold sits heavy and the clock does not.”',
+  bribe:   '“Silver talks, Captain. They sheer off — for now.”',
+  win:     '“BANDA NEIRA, Captain! Every bar counted. What a run.”'
+};
+function setRadio(key){ if(RADIO[key] && G.radioKey !== key){ G.radioKey = key; G.radioMsg = RADIO[key]; $('radioLine').innerHTML = RADIO[key]; } }
+function pickRadio(){
+  if(P.boardT > 0) return 'board';
+  if(P.flood > 30) return 'water';
+  if(P.heel >= 0.75) return 'rail';
+  if(P.heel > 0.62) return 'heel';
+  if(enemies.some(e => Math.hypot(e.x-P.x, e.y-P.y) < 430)) return 'enemy';
+  if(G.timeLeft < 60) return 'storm';
+  if(P.speed < 12 && P.sail > 0.2) return 'calm';
+  const post = POSTS[G.leg < 2 ? G.leg : -1];
+  if(post && !G.postsSeen[G.leg] && Math.hypot(post.x-P.x, post.y-P.y) < 420) return 'post';
+  return G.leg === 2 ? 'leg3' : (G.leg === 1 ? 'leg2' : 'start');
+}
+
+/* ================= input ================= */
+const keys = {};
+let steerPointer = null;
+window.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  keys[k] = true;
+  if(['w','a','s','d','q','e',' '].includes(k)) e.preventDefault();
+  if(k === 'r'){ resetGame(); return; }
+  if(G.phase === 'cards'){
+    if(k === '1') chooseCard(0);
+    if(k === '2') chooseCard(1);
+    if(k === '3') chooseCard(2);
+    return;
+  }
+  if(G.over) return;
+  if(k === 'q') fireBroadside('L');
+  if(k === 'e') fireBroadside('R');
+  if(k === 'g') doDump();
+  if(k === 'c') doBuyGun();
+  if(k === 'b') doBribe();
+});
+window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+sea.addEventListener('pointerdown', e => { steerPointer = e; sea.setPointerCapture(e.pointerId); });
+sea.addEventListener('pointermove', e => { if(steerPointer) steerPointer = e; });
+sea.addEventListener('pointerup',   () => { steerPointer = null; });
+sea.addEventListener('pointercancel', () => { steerPointer = null; });
+$('sailSlider').addEventListener('input', e => { P.sail = e.target.value / 100; });
+document.querySelectorAll('.stepper button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const which = btn.dataset.crew, d = parseInt(btn.dataset.d, 10);
+    const key = which === 'S' ? 'crewS' : which === 'G' ? 'crewG' : 'crewP';
+    const assigned = P.crewS + P.crewG + P.crewP;
+    if(d > 0 && assigned >= 24) return;
+    if(d < 0 && P[key] <= 0) return;
+    P[key] += d;
+  });
+});
+$('decDump').addEventListener('click', doDump);
+$('decGun').addEventListener('click', doBuyGun);
+$('decBribe').addEventListener('click', doBribe);
+
+/* ================= decisions & combat ================= */
+function doDump(){
+  if(G.over || G.phase !== 'sail') return;
+  if(P.gold <= 0){ setToast('THE HOLD IS EMPTY — NOTHING TO DUMP', 1.6); return; }
+  const n = Math.min(3, P.gold);
+  P.gold -= n;
+  setToast(n + ' GOLD BARS OVERBOARD — SHE RIDES LIGHTER', 2.0);
+}
+function doBuyGun(){
+  if(G.over || G.phase !== 'sail') return;
+  if(P.gunsSide >= 8){ setToast('SHE CARRIES ALL THE GUNS SHE CAN', 1.6); return; }
+  if(P.gold < 4){ setToast('NOT ENOUGH GOLD FOR A GUN', 1.6); return; }
+  P.gold -= 4; P.gunsSide += 1;
+  setToast('A GUN MORE PER SIDE — ' + P.gunsSide + ' A SIDE NOW', 2.0);
+}
+function doBribe(){
+  if(G.over || G.phase !== 'sail') return;
+  if(P.gold < 6){ setToast('NOT ENOUGH GOLD TO BRIBE', 1.6); return; }
+  let any = false;
+  for(const e of enemies){ if(Math.hypot(e.x-P.x, e.y-P.y) <= 520){ e.fleeT = 22; any = true; } }
+  if(!any){ setToast('NO ENEMY WITHIN BRIBING REACH', 1.6); return; }
+  P.gold -= 6;
+  setRadio('bribe');
+  setToast('BRIBED — THEY SHEER OFF FOR 22 SECONDS', 2.0);
+}
+function fireBroadside(side){
+  if(G.over || G.phase !== 'sail') return;
+  if(side === 'L' && P.rlL > 0) return;
+  if(side === 'R' && P.rlR > 0) return;
+  const rt = reloadTime();
+  if(side === 'L'){ P.rlL = rt; P.flashL = 0.5; } else { P.rlR = rt; P.flashR = 0.5; }
+  sfx(140, 0.35, 'sawtooth', 0.2);            /* v3 refinement 6 */
+  G.shake = 5;                                 /* v3 refinement 7 */
+  const dir = P.h + (side === 'L' ? -Math.PI/2 : Math.PI/2);
+  for(let i = 0; i < P.gunsSide * 2; i++){
+    parts.push({ kind:'smoke', x:P.x + Math.cos(dir)*16, y:P.y + Math.sin(dir)*16,
+      vx:Math.cos(dir + (gameRng()-0.5)*0.7) * (40 + gameRng()*50), vy:Math.sin(dir + (gameRng()-0.5)*0.7) * (40 + gameRng()*50),
+      life:0.9, max:0.9, r:5 + gameRng()*6 });
+  }
+  for(const e of enemies){
+    const dx = e.x - P.x, dy = e.y - P.y, d = Math.hypot(dx, dy);
+    if(d > 270) continue;
+    const rel = Math.abs(angDiff(Math.atan2(dy, dx), dir));
+    if(rel > 0.95) continue;
+    const dmg = P.gunsSide * (5 + gameRng()*4);
+    e.hull -= dmg;
+    parts.push({ kind:'hit', x:e.x, y:e.y, life:0.4, max:0.4, txt:'−' + Math.round(dmg) });
+    if(e.hull <= 0 && !e.dead){
+      e.dead = true; G.sunk += 1;
+      G.score += 500 * G.mult;
+      P.gold += 2;
+      G.events.sinks.push({ x:e.x, y:e.y });
+      setRadio('sink');
+      setToast(e.name + ' SUNK! +' + (500 * G.mult) + ' · +2 GOLD LOOT', 2.4);
+      for(let i = 0; i < 16; i++) parts.push({ kind:'debris', x:e.x, y:e.y, vx:(gameRng()-0.5)*120, vy:(gameRng()-0.5)*120, life:1.1, max:1.1, r:2 + gameRng()*3 });
+    }
+  }
+}
+function spawnEnemy(){
+  const idx = G.spawnIdx;
+  const type = idx % 2 === 0 ? 'voc' : 'perahu';
+  const base = ENEMY_TYPES[type];
+  /* spawn ahead of the player, near the route */
+  const ahead = ROUTE[Math.min(ROUTE.length - 1, 2 + Math.floor(G.leg) + (idx % 2))];
+  const jx = (gameRng()-0.5) * 300, jy = (gameRng()-0.5) * 300;
+  enemies.push({ type, name: base.name, hull: base.hull, maxHull: base.hull, speed: base.speed, pow: base.pow,
+    color: base.color, x: clamp(ahead.x + jx, 60, WORLD.w - 60), y: clamp(ahead.y + jy, 60, WORLD.h - 60),
+    h: gameRng() * TAU, fireT: 2 + gameRng()*2, fleeT: 0, dead: false, sinkT: 0 });
+}
+
+/* ================= trading posts ================= */
+function openCards(postIdx){
+  G.phase = 'cards'; G.cardPost = postIdx;
+  $('toast').style.opacity = 0;                 /* v3 refinement 8 */
+  G.toastT = 0;
+  const picks = [];
+  const startAt = (postIdx * 3) % CARD_POOL.length;
+  for(let i = 0; i < 3; i++) picks.push(CARD_POOL[(startAt + i) % CARD_POOL.length]);
+  G.cardsOffered = picks;
+  $('cardsPostName').textContent = POSTS[postIdx].name;
+  const wrap = $('cards'); wrap.innerHTML = '';
+  picks.forEach((c, i) => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = '<span class="k">' + (i+1) + '</span><h2>' + c.name + '</h2><p>' + c.desc + '</p><div class="cost">COST <b>−' + c.cost + ' s</b> OF STORM CLOCK</div>';
+    div.addEventListener('click', () => chooseCard(i));
+    wrap.appendChild(div);
+  });
+  $('cardsWrap').style.display = 'flex';
+  setRadio('post');
+}
+function chooseCard(i){
+  if(G.phase !== 'cards' || !G.cardsOffered[i]) return;
+  const c = G.cardsOffered[i];
+  c.apply();
+  G.timeLeft = Math.max(1, G.timeLeft - c.cost);
+  G.postsCalled += 1;
+  G.postsSeen[G.cardPost] = true;
+  $('cardsWrap').style.display = 'none';
+  G.phase = 'sail';
+  setToast(c.name + ' FITTED — THE STORM IS ' + c.cost + ' s CLOSER', 2.2);
+}
+
+/* ================= end of voyage ================= */
+function gradeFor(total){ return total >= 28000 ? 'S' : total >= 20000 ? 'A' : total >= 13000 ? 'B' : total >= 7000 ? 'C' : 'D'; }
+function endVoyage(win, why){
+  if(G.over) return;
+  G.over = true; G.win = win; G.phase = 'over';
+  G.legScores[G.leg] = G.score - G.legStartScore;
+  const total = Math.round(G.score) + Math.floor(P.gold) * 400 + Math.floor(P.hull) * 8 + Math.floor(G.timeLeft) * 3 + G.sunk * 300;
+  G.finalScore = total;
+  G.grade = gradeFor(total);
+  const isBest = total > G.bestBefore;
+  if(isBest){ saveBest(total); }
+  G.newBest = isBest;
+  showEnd(win, why, isBest);
+  if(win) setRadio('win');
+}
+
+/* ================= simulation ================= */
+function updatePlayer(dt){
+  /* steering */
+  let turn = 0;
+  if(keys['a']) turn -= 1;
+  if(keys['d']) turn += 1;
+  if(steerPointer){
+    const r = sea.getBoundingClientRect();
+    const sx = (steerPointer.clientX - r.left) * (sea.width / r.width);
+    const sy = (steerPointer.clientY - r.top) * (sea.height / r.height);
+    const wx = P.x + (sx - sea.width/2) / SEA_SCALE, wy = P.y + (sy - (HY1 + (sea.height-HY1)/2)) / SEA_SCALE;
+    const want = Math.atan2(wy - P.y, wx - P.x);
+    const dd = angDiff(want, P.h);
+    turn = clamp(dd * 2.2, -1, 1);
+  }
+  if(G.autopilot) turn = autopilotSteer(dt);
+  const turnRate = 0.85 * (0.45 + 0.55 * Math.min(1, P.speed / 60));
+  const dh = turn * turnRate * dt;
+  P.h += dh;
+  /* clean-turn detection */
+  if(G.turnCool > 0) G.turnCool -= dt;
+  if(Math.abs(dh) > 0.0001){
+    if(G.turnTimer <= 0){ G.turnAccum = 0; G.turnTimer = 3; G.turnFloodMark = P.flood; }
+    G.turnAccum += Math.abs(dh); G.turnTimer -= dt;
+    if(G.turnAccum >= 1.25 && G.turnCool <= 0){
+      if(P.flood <= G.turnFloodMark + 1){
+        G.score += 300 * G.mult; G.cleanTurns += 1; G.turnCool = 4;
+        setRadio('turn'); setToast('CLEAN TURN +' + (300 * G.mult), 1.5);
+      }
+      G.turnAccum = 0; G.turnTimer = 0;
+    }
+  } else if(G.turnTimer > 0){ G.turnTimer -= dt; if(G.turnTimer <= 0) G.turnAccum = 0; }
+
+  /* sails */
+  if(keys['w']) P.sail = clamp(P.sail + 0.45 * dt, 0, 1);
+  if(keys['s']) P.sail = clamp(P.sail - 0.45 * dt, 0, 1);
+  if(document.activeElement !== $('sailSlider')) $('sailSlider').value = Math.round(P.sail * 100);
+
+  /* wind shifts every 14–22 s */
+  if(G.windHold > 0) G.windHold -= dt;
+  G.windTimer -= dt;
+  if(G.windTimer <= 0 && G.windHold <= 0){
+    G.windTarget = G.windDir + (gameRng() - 0.5) * 1.5;
+    G.windSpeed = 13 + gameRng() * 10;
+    G.windTimer = 14 + gameRng() * 8;
+  }
+  G.windDir += angDiff(G.windTarget, G.windDir) * Math.min(1, dt * 0.25);
+  G.windFrom = G.windDir - Math.PI;
+
+  /* heel, load, speed */
+  const load = loadOf();
+  const dAng = Math.abs(angDiff(P.h, G.windDir));
+  const press = clamp(Math.sin(dAng), 0.25, 1);
+  const heelT = P.sail * (0.22 + load * 0.85) * (0.45 + 0.55 * press) * (0.92 + 0.08 * Math.sin(G.t * 0.7));
+  P.heel += (heelT - P.heel) * Math.min(1, dt * 1.6);
+  const m = multFromHeel(); G.mult = m[0]; G.multName = m[1];
+  const crewSailF = (0.72 + P.crewS * 0.028) * G.crewBoost;
+  const target = P.sail * 148 * polarFactor() * G.speedBoost * crewSailF * (1 - P.flood / 260);
+  P.speed += (target - P.speed) * Math.min(1, dt * 0.7);
+  P.x += Math.cos(P.h) * P.speed * dt;
+  P.y += Math.sin(P.h) * P.speed * dt;
+  P.x = clamp(P.x, 30, WORLD.w - 30);
+  P.y = clamp(P.y, 30, WORLD.h - 30);
+  G.score += P.speed * dt * 0.9;
+  if(Math.hypot(P.x - G.path[G.path.length-1].x, P.y - G.path[G.path.length-1].y) > 60) G.path.push({ x: P.x, y: P.y });
+
+  /* flooding & pumps */
+  let ingress = 0;
+  if(P.heel > 0.97) ingress = (P.heel - 0.72) * 60;
+  else if(P.heel > 0.72) ingress = (P.heel - 0.72) * 22;
+  const pumped = P.crewP * 2.1 * G.pumpBoost * G.crewBoost;
+  P.flood = clamp(P.flood + (ingress - (P.flood > 0 ? pumped : 0)) * dt, 0, 100);
+  if(P.flood > 55) P.hull -= (P.flood - 55) * 0.055 * dt;
+  if(P.hull <= 0){ P.hull = 0; endVoyage(false, 'sank'); return; }
+
+  /* reloads & flashes */
+  P.rlL = Math.max(0, P.rlL - dt); P.rlR = Math.max(0, P.rlR - dt);
+  P.flashL = Math.max(0, P.flashL - dt); P.flashR = Math.max(0, P.flashR - dt);
+  P.boardT = Math.max(0, P.boardT - dt);
+
+  /* grounding on islands */
+  for(const isl of ISLANDS){
+    const d = Math.hypot(P.x - isl.x, P.y - isl.y);
+    if(d < isl.r + 13){
+      const push = Math.atan2(P.y - isl.y, P.x - isl.x);
+      P.x = isl.x + Math.cos(push) * (isl.r + 14);
+      P.y = isl.y + Math.sin(push) * (isl.r + 14);
+      if(P.speed > 26){
+        G.groundings += 1;
+        P.hull = Math.max(0, P.hull - 6);
+        G.events.grounds.push({ x: P.x, y: P.y });
+        setRadio('ground');
+        setToast('AGROUND ON ' + isl.name + '! HULL −6', 2.2);
+        G.shake = Math.max(G.shake, 6);
+      }
+      P.speed *= 0.35;
+    }
+  }
+
+  /* trading posts */
+  POSTS.forEach((post, i) => {
+    if(!G.postsSeen[i] && Math.hypot(P.x - post.x, P.y - post.y) < 80 && G.phase === 'sail') openCards(i);
+  });
+
+  /* legs */
+  const legTarget = G.leg === 0 ? POSTS[0] : G.leg === 1 ? POSTS[1] : DEST;
+  if(G.leg < 2 && Math.hypot(P.x - legTarget.x, P.y - legTarget.y) < 110){
+    G.legScores[G.leg] = G.score - G.legStartScore;
+    G.leg += 1; G.legStartScore = G.score;
+    G.legBannerT = 2.6;
+    setRadio(G.leg === 2 ? 'leg3' : 'leg2');
+  }
+  /* arrival */
+  if(Math.hypot(P.x - DEST.x, P.y - DEST.y) < DEST.r){ endVoyage(true, 'arrived'); return; }
+}
+
+function updateEnemies(dt){
+  for(const e of enemies){
+    if(e.dead){ e.sinkT += dt; continue; }
+    const dx = P.x - e.x, dy = P.y - e.y, d = Math.hypot(dx, dy);
+    let want;
+    if(e.fleeT > 0){ e.fleeT -= dt; want = Math.atan2(-dy, -dx); }
+    else if(d > 60) want = Math.atan2(dy, dx);
+    else want = e.h;
+    e.h += clamp(angDiff(want, e.h), -0.7 * dt, 0.7 * dt);
+    const spd = e.fleeT > 0 ? e.speed * 1.05 : e.speed * (d > 300 ? 1 : 0.82);
+    e.x += Math.cos(e.h) * spd * dt;
+    e.y += Math.sin(e.h) * spd * dt;
+    e.x = clamp(e.x, 30, WORLD.w - 30); e.y = clamp(e.y, 30, WORLD.h - 30);
+    for(const isl of ISLANDS){
+      const id = Math.hypot(e.x - isl.x, e.y - isl.y);
+      if(id < isl.r + 12){ const push = Math.atan2(e.y - isl.y, e.x - isl.x); e.x = isl.x + Math.cos(push) * (isl.r + 13); e.y = isl.y + Math.sin(push) * (isl.r + 13); }
+    }
+    /* enemy fire */
+    e.fireT -= dt;
+    if(e.fleeT <= 0 && d < 270 && e.fireT <= 0){
+      e.fireT = 3.4 + gameRng() * 1.6;
+      const rel = Math.abs(angDiff(Math.atan2(P.y - e.y, P.x - e.x), e.h + Math.PI/2)) ;
+      const abeam = rel < 1.0 || Math.abs(angDiff(Math.atan2(P.y - e.y, P.x - e.x), e.h - Math.PI/2)) < 1.0;
+      if(abeam && gameRng() < 0.72){
+        const dm = e.pow * (0.7 + gameRng() * 0.7);
+        P.hull = Math.max(0, P.hull - dm);
+        P.flood = clamp(P.flood + dm * 0.45, 0, 100);
+        sfx(90, 0.3, 'square', 0.18);            /* v3 refinement 6 */
+        G.shake = 8;                              /* v3 refinement 7 */
+        parts.push({ kind:'hit', x:P.x, y:P.y - 20, life:0.5, max:0.5, txt:'−' + Math.round(dm) });
+        if(P.hull <= 0){ endVoyage(false, 'sank'); return; }
+      } else {
+        parts.push({ kind:'splash', x:P.x + (gameRng()-0.5)*70, y:P.y + (gameRng()-0.5)*70, life:0.6, max:0.6 });
+      }
+    }
+    /* boarding steals gold */
+    if(e.fleeT <= 0 && d < 48){
+      P.boardT = 0.6;
+      e.boardAcc = (e.boardAcc || 0) + dt;
+      if(e.boardAcc >= 2){
+        e.boardAcc = 0;
+        if(P.gold > 0){ P.gold -= 1; setToast('BOARDED! THEY TOOK A GOLD BAR', 1.6); setRadio('board'); }
+      }
+    }
+  }
+  enemies = enemies.filter(e => !(e.dead && e.sinkT > 2.5));
+}
+
+let apTarget = null;
+function autopilotSteer(){
+  if(G.phase === 'cards'){ chooseCard(0); return 0; }
+  const tgt = G.leg === 0 ? POSTS[0] : G.leg === 1 ? POSTS[1] : DEST;
+  apTarget = tgt;
+  const want = Math.atan2(tgt.y - P.y, tgt.x - P.x);
+  const dd = angDiff(want, P.h);
+  P.sail = clamp(lerp(P.sail, 0.74, 0.02), 0, 1);
+  for(const e of enemies){
+    if(e.dead) continue;
+    const d = Math.hypot(e.x - P.x, e.y - P.y);
+    if(d < 250){
+      const sideL = Math.abs(angDiff(Math.atan2(e.y - P.y, e.x - P.x), P.h - Math.PI/2)) < 0.9;
+      const sideR = Math.abs(angDiff(Math.atan2(e.y - P.y, e.x - P.x), P.h + Math.PI/2)) < 0.9;
+      if(sideL) fireBroadside('L');
+      if(sideR) fireBroadside('R');
+    }
+  }
+  return clamp(dd * 2.4, -1, 1);
+}
+
+function update(dt){
+  if(G.over) return;
+  if(G.phase === 'cards'){ if(G.autopilot) chooseCard(0); return; }
+  G.t += dt;
+  G.timeLeft -= dt;
+  if(G.timeLeft <= 0){ G.timeLeft = 0; endVoyage(false, 'storm'); return; }
+  if(G.spawnIdx < SPAWN_TIMES.length && G.t >= SPAWN_TIMES[G.spawnIdx]){ spawnEnemy(); G.spawnIdx += 1; }
+  updatePlayer(dt);
+  if(G.over) return;
+  updateEnemies(dt);
+  for(const p of parts) { p.life -= dt; if(p.x !== undefined && p.vx !== undefined){ p.x += p.vx * dt; p.y += p.vy * dt; } }
+  parts = parts.filter(p => p.life > 0);
+  G.shake = Math.max(0, G.shake - dt * 20);       /* v3 refinement 7: decay 20/s */
+  if(G.toastT > 0){ G.toastT -= dt; if(G.toastT <= 0) $('toast').style.opacity = 0; }
+  if(G.legBannerT > 0) G.legBannerT -= dt;
+  setRadio(pickRadio());
+}
+
+/* ================= rendering ================= */
+let visRng = mulberry32(987654);
+function w2s(x, y){ /* world -> sea canvas (sea area below horizon strip) */
+  const seaTop = HY1, seaH = sea.height - HY1;
+  return [ sea.width/2 + (x - P.x) * SEA_SCALE, seaTop + seaH/2 + (y - P.y) * SEA_SCALE ];
+}
+function drawShipShape(c, x, y, h, scale, hullColor, sailCream){
+  c.save(); c.translate(x, y); c.rotate(h); c.scale(scale, scale);
+  c.fillStyle = 'rgba(0,0,0,.25)';
+  c.beginPath(); c.ellipse(2, 4, 17, 8, 0, 0, TAU); c.fill();
+  c.fillStyle = hullColor;
+  c.beginPath(); c.moveTo(16, 0); c.quadraticCurveTo(10, -7, -8, -6.5); c.lineTo(-14, -3); c.lineTo(-14, 3); c.quadraticCurveTo(-8, 6.5, 10, 7); c.closePath(); c.fill();
+  c.lineWidth = 1.6; c.strokeStyle = '#17121c'; c.stroke();
+  c.fillStyle = sailCream;
+  c.beginPath(); c.moveTo(2, -2); c.lineTo(2, -15); c.lineTo(10, -2); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(-6, 2); c.lineTo(-6, 13); c.lineTo(1, 2); c.closePath(); c.fill();
+  c.lineWidth = 1; c.strokeStyle = '#17121c';
+  c.beginPath(); c.moveTo(2, -2); c.lineTo(2, -15); c.lineTo(10, -2); c.closePath(); c.stroke();
+  c.beginPath(); c.moveTo(-6, 2); c.lineTo(-6, 13); c.lineTo(1, 2); c.closePath(); c.stroke();
+  c.restore();
+}
+function drawFan(side){
+  const dir = P.h + (side === 'L' ? -Math.PI/2 : Math.PI/2);
+  const firing = side === 'L' ? P.flashL > 0 : P.flashR > 0;
+  const ready = side === 'L' ? P.rlL <= 0 : P.rlR <= 0;
+  const [cx, cy] = w2s(P.x, P.y);
+  sctx.save();
+  sctx.translate(cx, cy);
+  const R = 270 * SEA_SCALE;
+  sctx.beginPath(); sctx.moveTo(0, 0);
+  sctx.arc(0, 0, R, dir - 0.62, dir + 0.62);
+  sctx.closePath();
+  sctx.fillStyle = firing ? 'rgba(242,169,59,.5)' : 'rgba(247,239,214,.13)';
+  sctx.fill();
+  sctx.lineWidth = firing ? 2.4 : 1.2;
+  sctx.strokeStyle = firing ? '#f2a93b' : 'rgba(247,239,214,.45)';
+  sctx.stroke();
+  if(firing){
+    sctx.beginPath(); sctx.moveTo(0, 0);
+    sctx.arc(0, 0, R * (0.45 + 0.4 * visRng()), dir - 0.5, dir + 0.5);
+    sctx.closePath();
+    sctx.fillStyle = 'rgba(212,69,43,.4)'; sctx.fill();
+  }
+  const lx = Math.cos(dir) * (R + 12), ly = Math.sin(dir) * (R + 12);
+  const name = side === 'L' ? 'PORT BROADSIDE' : 'STARBOARD BROADSIDE';
+  const label = ready ? name + ' · READY' : name;
+  sctx.font = '800 12px "Barlow Condensed", sans-serif';
+  sctx.textAlign = 'center';
+  sctx.lineWidth = 3; sctx.strokeStyle = '#17121c';
+  sctx.strokeText(label, lx, ly);
+  sctx.fillStyle = firing ? '#f2a93b' : '#f7efd6';
+  sctx.fillText(label, lx, ly);
+  sctx.restore();
+}
+function drawSea(){
+  const W = sea.width, H = sea.height;
+  visRng = mulberry32(G.shot ? 424242 : (Math.floor(G.t * 12) + 77));
+  sctx.clearRect(0, 0, W, H);
+  /* --- sky above the horizon strip --- */
+  const sky = sctx.createLinearGradient(0, 0, 0, HY1);
+  sky.addColorStop(0, '#e8b34b'); sky.addColorStop(0.55, '#e9cf8f'); sky.addColorStop(1, '#f0e4c4');
+  sctx.fillStyle = sky; sctx.fillRect(0, 0, W, HY1);
+  /* sun */
+  sctx.fillStyle = '#f7efd6';
+  sctx.beginPath(); sctx.arc(W - 120, 42, 19, 0, TAU); sctx.fill();
+  sctx.lineWidth = 2; sctx.strokeStyle = '#17121c'; sctx.stroke();
+  /* clouds (deterministic per render seed) */
+  sctx.fillStyle = 'rgba(247,239,214,.75)';
+  for(let i = 0; i < 4; i++){
+    const cx = visRng() * W, cy = 14 + visRng() * 44, cw = 34 + visRng() * 46;
+    sctx.beginPath(); sctx.ellipse(cx, cy, cw, 8 + visRng() * 5, 0, 0, TAU); sctx.fill();
+  }
+  /* --- horizon strip: HY0..HY1 (v3 refinement 9) --- */
+  sctx.fillStyle = 'rgba(23,18,28,.16)'; sctx.fillRect(0, HY0, W, 2);
+  /* compass tape */
+  sctx.save();
+  sctx.beginPath(); sctx.rect(0, HY0, W, 26); sctx.clip();
+  sctx.fillStyle = '#17121c'; sctx.fillRect(0, HY0, W, 26);
+  sctx.fillStyle = '#f0e4c4'; sctx.font = '800 12px "Barlow Condensed", sans-serif'; sctx.textAlign = 'center';
+  const pts = ['N','NE','E','SE','S','SW','W','NW'];
+  for(let k = -8; k < 16; k++){
+    const bearing = k * Math.PI/4;
+    const rel = angDiff(bearing, P.h);
+    if(Math.abs(rel) > 1.5) continue;
+    const x = W/2 + rel * 190;
+    sctx.fillText(pts[((k % 8) + 8) % 8], x, HY0 + 17);
+    sctx.fillRect(x - 1, HY0 + 20, 2, 5);
+  }
+  sctx.fillStyle = '#d4452b';
+  sctx.beginPath(); sctx.moveTo(W/2 - 6, HY0); sctx.lineTo(W/2 + 6, HY0); sctx.lineTo(W/2, HY0 + 8); sctx.closePath(); sctx.fill();
+  sctx.restore();
+  /* destination marker on the horizon */
+  {
+    const rel = angDiff(Math.atan2(DEST.y - P.y, DEST.x - P.x), P.h);
+    if(Math.abs(rel) < 1.5){
+      const x = W/2 + rel * 190;
+      sctx.fillStyle = '#1f8a80';
+      sctx.beginPath(); sctx.moveTo(x, HY1 - 34); sctx.lineTo(x + 8, HY1 - 18); sctx.lineTo(x - 8, HY1 - 18); sctx.closePath(); sctx.fill();
+      sctx.font = '800 11px "Barlow Condensed", sans-serif'; sctx.textAlign = 'center';
+      sctx.lineWidth = 3; sctx.strokeStyle = '#17121c';
+      const nm = (Math.hypot(DEST.x - P.x, DEST.y - P.y) / 200).toFixed(1);
+      sctx.strokeText('BANDA NEIRA ' + nm + ' NM', x, HY1 - 40);
+      sctx.fillStyle = '#fff6dc'; sctx.fillText('BANDA NEIRA ' + nm + ' NM', x, HY1 - 40);
+    }
+  }
+  /* enemy silhouettes on the horizon (v3 refinement 10) */
+  for(const e of enemies){
+    if(e.dead) continue;
+    const dx = e.x - P.x, dy = e.y - P.y, d = Math.hypot(dx, dy);
+    if(d >= 1500) continue;
+    const rel = angDiff(Math.atan2(dy, dx), P.h);
+    if(Math.abs(rel) > 1.5) continue;
+    const x = W/2 + rel * 190;
+    const sc = clamp(1.5 - d / 1500, 0.45, 1.3);
+    const hy = HY1;
+    sctx.fillStyle = '#17121c';
+    sctx.beginPath();
+    sctx.moveTo(x - 16 * sc, hy); sctx.lineTo(x + 16 * sc, hy); sctx.lineTo(x + 10 * sc, hy - 6 * sc); sctx.lineTo(x - 11 * sc, hy - 6 * sc); sctx.closePath(); sctx.fill();
+    sctx.fillRect(x - 1.5 * sc, hy - 24 * sc, 3 * sc, 18 * sc);
+    sctx.beginPath(); sctx.moveTo(x, hy - 24 * sc); sctx.lineTo(x + 13 * sc, hy - 7 * sc); sctx.lineTo(x, hy - 7 * sc); sctx.closePath(); sctx.fill();
+    if(d < 1000){
+      const ty = Math.max(HY0 + 60, hy - 34 * sc - 8) + (Math.round(x / 70) % 2) * 13;
+      const tt = e.name + ' · ' + (d / 200).toFixed(1) + ' NM';
+      sctx.font = '800 12px "Barlow Condensed", sans-serif'; sctx.textAlign = 'center';
+      sctx.lineWidth = 3; sctx.strokeStyle = '#17121c';
+      sctx.strokeText(tt, x, ty);
+      sctx.fillStyle = '#fff6dc'; sctx.fillText(tt, x, ty);
+    }
+  }
+  /* --- the sea chart below the horizon --- */
+  const seaGrad = sctx.createLinearGradient(0, HY1, 0, H);
+  seaGrad.addColorStop(0, '#177a6f'); seaGrad.addColorStop(1, '#0f4f4c');
+  sctx.fillStyle = seaGrad; sctx.fillRect(0, HY1, W, H - HY1);
+  sctx.save();
+  sctx.beginPath(); sctx.rect(0, HY1, W, H - HY1); sctx.clip();
+  sctx.save();
+  if(G.shake > 0) sctx.translate((visRng() - 0.5) * 2 * G.shake, (visRng() - 0.5) * 2 * G.shake);  /* v3 refinement 7 */
+  /* wave flecks */
+  sctx.strokeStyle = 'rgba(247,239,214,.20)'; sctx.lineWidth = 1.4;
+  for(let i = 0; i < 26; i++){
+    const wx = visRng() * W, wy = HY1 + visRng() * (H - HY1);
+    sctx.beginPath(); sctx.moveTo(wx, wy); sctx.lineTo(wx + 12 + visRng() * 14, wy); sctx.stroke();
+  }
+  /* route dashes */
+  sctx.strokeStyle = 'rgba(240,228,196,.5)'; sctx.lineWidth = 2; sctx.setLineDash([8, 8]);
+  sctx.beginPath();
+  ROUTE.forEach((pt, i) => { const [x, y] = w2s(pt.x, pt.y); if(i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y); });
+  sctx.stroke(); sctx.setLineDash([]);
+  /* islands */
+  for(const isl of ISLANDS){
+    const [x, y] = w2s(isl.x, isl.y);
+    const r = isl.r * SEA_SCALE;
+    if(x < -r - 90 || x > W + 90 || y < HY1 - r - 40 || y > H + 40) continue;
+    sctx.fillStyle = isl.cat === 'SANDBAR' ? '#d9b96a' : '#7a6a44';
+    sctx.beginPath(); sctx.ellipse(x, y, r, r * 0.72, 0, 0, TAU); sctx.fill();
+    sctx.lineWidth = 2; sctx.strokeStyle = '#17121c'; sctx.stroke();
+    sctx.fillStyle = 'rgba(31,138,128,.5)';
+    sctx.beginPath(); sctx.ellipse(x, y, r * 1.25, r * 0.95, 0, 0, TAU); sctx.lineWidth = 3; sctx.strokeStyle = 'rgba(31,138,128,.45)'; sctx.stroke();
+    /* v3 refinement 11: name lower, category BELOW the name */
+    sctx.textAlign = 'center';
+    sctx.lineWidth = 3; sctx.strokeStyle = '#17121c';
+    sctx.font = '400 13px "Alfa Slab One", serif';
+    sctx.strokeText(isl.name, x, y + r * 0.3);
+    sctx.fillStyle = '#f7efd6'; sctx.fillText(isl.name, x, y + r * 0.3);
+    sctx.font = '800 10px "Barlow Condensed", sans-serif';
+    sctx.strokeText(isl.cat, x, y + r * 0.6);
+    sctx.fillStyle = '#f2a93b'; sctx.fillText(isl.cat, x, y + r * 0.6);
+    sctx.textAlign = 'left';
+  }
+  /* trading posts */
+  for(const post of POSTS){
+    const [x, y] = w2s(post.x, post.y);
+    sctx.fillStyle = '#f2a93b';
+    sctx.beginPath(); sctx.arc(x, y, 10, 0, TAU); sctx.fill();
+    sctx.lineWidth = 2; sctx.strokeStyle = '#17121c'; sctx.stroke();
+    sctx.fillStyle = '#17121c'; sctx.font = '400 11px "Alfa Slab One", serif'; sctx.textAlign = 'center';
+    sctx.fillText('⚓', x, y + 4);
+    sctx.font = '800 11px "Barlow Condensed", sans-serif';
+    sctx.lineWidth = 3; sctx.strokeStyle = '#17121c';
+    sctx.strokeText(post.full, x, y - 18);
+    sctx.fillStyle = '#fff6dc'; sctx.fillText(post.full, x, y - 18);
+    sctx.textAlign = 'left';
+  }
+  /* destination port */
+  {
+    const [x, y] = w2s(DEST.x, DEST.y);
+    sctx.strokeStyle = '#f2a93b'; sctx.lineWidth = 3;
+    sctx.beginPath(); sctx.arc(x, y, DEST.r * SEA_SCALE, 0, TAU); sctx.stroke();
+    sctx.fillStyle = 'rgba(242,169,59,.25)';
+    sctx.beginPath(); sctx.arc(x, y, DEST.r * SEA_SCALE, 0, TAU); sctx.fill();
+    sctx.font = '400 15px "Alfa Slab One", serif'; sctx.textAlign = 'center';
+    sctx.lineWidth = 4; sctx.strokeStyle = '#17121c';
+    sctx.strokeText('BANDA NEIRA', x, y - DEST.r * SEA_SCALE - 10);
+    sctx.fillStyle = '#f2a93b'; sctx.fillText('BANDA NEIRA', x, y - DEST.r * SEA_SCALE - 10);
+    sctx.textAlign = 'left';
+  }
+  /* enemies on the chart */
+  for(const e of enemies){
+    const [x, y] = w2s(e.x, e.y);
+    if(e.dead){
+      sctx.save(); sctx.translate(x, y); sctx.rotate(e.h + 0.5);
+      sctx.globalAlpha = Math.max(0, 1 - e.sinkT / 2.5);
+      sctx.fillStyle = '#2c2320';
+      sctx.fillRect(-13, -4, 26, 8);
+      sctx.restore(); sctx.globalAlpha = 1;
+      continue;
+    }
+    drawShipShape(sctx, x, y, e.h, e.type === 'voc' ? 1.05 : 0.85, e.color, '#e8dcc0');
+    sctx.fillStyle = '#17121c'; sctx.fillRect(x - 15, y - 24, 30, 5);
+    sctx.fillStyle = '#d4452b'; sctx.fillRect(x - 15, y - 24, 30 * Math.max(0, e.hull / e.maxHull), 5);
+    sctx.font = '800 10px "Barlow Condensed", sans-serif'; sctx.textAlign = 'center';
+    sctx.lineWidth = 3; sctx.strokeStyle = '#17121c';
+    sctx.strokeText(e.name, x, y - 29);
+    sctx.fillStyle = '#fff6dc'; sctx.fillText(e.name, x, y - 29);
+    sctx.textAlign = 'left';
+  }
+  /* broadsides fans under the player */
+  drawFan('L'); drawFan('R');
+  /* wake */
+  const [px, py] = w2s(P.x, P.y);
+  if(P.speed > 8){
+    sctx.strokeStyle = 'rgba(247,239,214,.5)'; sctx.lineWidth = 2;
+    for(const s of [-1, 1]){
+      sctx.beginPath();
+      sctx.moveTo(px - Math.cos(P.h) * 14 + Math.cos(P.h + Math.PI/2) * 6 * s, py - Math.sin(P.h) * 14 + Math.sin(P.h + Math.PI/2) * 6 * s);
+      sctx.lineTo(px - Math.cos(P.h) * (26 + P.speed * 0.22), py - Math.sin(P.h) * (26 + P.speed * 0.22));
+      sctx.stroke();
+    }
+  }
+  /* player */
+  drawShipShape(sctx, px, py, P.h + (P.heel > 0.5 ? 0.06 : 0), 1.15, '#5a3a1e', '#f7efd6');
+  if(P.flood > 4){
+    sctx.fillStyle = 'rgba(23,18,28,.75)'; sctx.fillRect(px - 16, py + 16, 32, 5);
+    sctx.fillStyle = '#3f8fd2'; sctx.fillRect(px - 16, py + 16, 32 * P.flood / 100, 5);
+  }
+  /* particles */
+  for(const p of parts){
+    const [x, y] = w2s(p.x, p.y);
+    const a = Math.max(0, p.life / p.max);
+    if(p.kind === 'smoke'){ sctx.fillStyle = 'rgba(240,228,196,' + (0.5 * a) + ')'; sctx.beginPath(); sctx.arc(x, y, p.r * (1.6 - a * 0.6), 0, TAU); sctx.fill(); }
+    else if(p.kind === 'debris'){ sctx.fillStyle = 'rgba(23,18,28,' + a + ')'; sctx.fillRect(x - p.r/2, y - p.r/2, p.r, p.r); }
+    else if(p.kind === 'splash'){ sctx.strokeStyle = 'rgba(247,239,214,' + a + ')'; sctx.lineWidth = 2; sctx.beginPath(); sctx.arc(x, y, 8 * (1.4 - a), 0, TAU); sctx.stroke(); }
+    else if(p.kind === 'hit'){ sctx.font = '400 15px "Alfa Slab One", serif'; sctx.textAlign = 'center'; sctx.lineWidth = 3; sctx.strokeStyle = '#17121c'; sctx.strokeText(p.txt, x, y - (1 - a) * 16); sctx.fillStyle = '#ff9a7a'; sctx.fillText(p.txt, x, y - (1 - a) * 16); sctx.textAlign = 'left'; }
+  }
+  sctx.restore();
+  sctx.restore();
+  /* vignette line at horizon */
+  sctx.fillStyle = '#17121c'; sctx.fillRect(0, HY1 - 2, W, 3);
+}
+function drawMinimap(){
+  const c = mctx, S = 190, cx = S/2, cy = S/2;
+  c.clearRect(0, 0, S, S);
+  c.fillStyle = '#0e4a47'; c.fillRect(0, 0, S, S);
+  c.save(); c.translate(cx, cy); c.rotate(-P.h - Math.PI/2);
+  const sc = S / 1500; /* rotating close chart: 1500 world units across */
+  const px = -P.x * sc, py = -P.y * sc;
+  c.strokeStyle = 'rgba(240,228,196,.55)'; c.lineWidth = 1.4; c.setLineDash([4, 4]);
+  c.beginPath();
+  ROUTE.forEach((pt, i) => { const x = px + pt.x * sc, y = py + pt.y * sc; if(i === 0) c.moveTo(x, y); else c.lineTo(x, y); });
+  c.stroke(); c.setLineDash([]);
+  for(const isl of ISLANDS){
+    c.fillStyle = '#7a6a44';
+    c.beginPath(); c.arc(px + isl.x * sc, py + isl.y * sc, Math.max(2, isl.r * sc), 0, TAU); c.fill();
+  }
+  for(const post of POSTS){ c.fillStyle = '#f2a93b'; c.beginPath(); c.arc(px + post.x * sc, py + post.y * sc, 3.4, 0, TAU); c.fill(); }
+  c.fillStyle = '#1f8a80'; c.beginPath(); c.arc(px + DEST.x * sc, py + DEST.y * sc, 4.6, 0, TAU); c.fill();
+  c.lineWidth = 1.4; c.strokeStyle = '#f0e4c4'; c.stroke();
+  for(const e of enemies){ if(e.dead) continue; c.fillStyle = '#d4452b'; c.beginPath(); c.arc(px + e.x * sc, py + e.y * sc, 3, 0, TAU); c.fill(); }
+  c.restore();
+  /* player arrow, always pointing up */
+  c.fillStyle = '#f2a93b';
+  c.beginPath(); c.moveTo(cx, cy - 8); c.lineTo(cx + 5.5, cy + 6); c.lineTo(cx, cy + 2.5); c.lineTo(cx - 5.5, cy + 6); c.closePath(); c.fill();
+  c.lineWidth = 1.4; c.strokeStyle = '#17121c'; c.stroke();
+  /* wind arrow */
+  const wa = G.windDir - P.h;
+  c.save(); c.translate(S - 20, 20); c.rotate(wa);
+  c.strokeStyle = '#f0e4c4'; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(0, -7); c.lineTo(0, 7); c.moveTo(-4, 2); c.lineTo(0, 7); c.lineTo(4, 2); c.stroke();
+  c.restore();
+  /* north marker on the rim, placed in the rotated frame so it tracks the chart */
+  c.save(); c.translate(cx, cy); c.rotate(-P.h - Math.PI/2);
+  c.fillStyle = '#f2a93b'; c.font = '800 11px "Barlow Condensed", sans-serif'; c.textAlign = 'center';
+  c.fillText('N', 0, -80);
+  c.restore();
+}
+
+/* ================= HUD ================= */
+const goldCells = [];
+(function buildGoldGrid(){
+  const grid = $('goldGrid');
+  for(let i = 0; i < 60; i++){ const d = document.createElement('div'); d.className = 'cell'; grid.appendChild(d); goldCells.push(d); }
+})();
+let hudCache = '';
+function goalStates(){
+  return [
+    G.over && G.win,
+    P.gold >= 30,
+    G.sunk >= 2,
+    G.postsCalled >= 2,
+    G.groundings === 0,
+    G.over && G.win
+  ];
+}
+function renderHUD(){
+  $('stormTime').textContent = mmss(G.timeLeft);
+  $('stormTime').style.color = G.timeLeft < 60 ? '#d4452b' : '';
+  $('legLabel').textContent = (G.leg + 1) + ' / 3';
+  const midx = G.mult === 1 ? 1 : G.mult === 2 ? 2 : G.mult === 4 ? 3 : 4;
+  for(let i = 1; i <= 4; i++){ const el = $('mult' + i); el.className = 'mult' + (i === midx ? ' on' + i : ''); }
+  $('goldBox').textContent = P.gold;
+  $('scoreBox').textContent = fmt(G.over ? G.finalScore : G.score);
+  $('bestBox').textContent = fmt(Math.max(G.bestBefore, G.over ? G.finalScore : 0));
+  /* mission checklist — v3 refinement 12 */
+  const st = goalStates();
+  let sig = st.join(',') + '|' + G.groundings + '|' + (G.over && G.win);
+  if(sig !== hudCache){
+    hudCache = sig;
+    const ul = $('goals'); ul.innerHTML = '';
+    GOALS.forEach((g, i) => {
+      const li = document.createElement('li');
+      let icon = '', cls = '';
+      if(i >= 1 && i <= 3 && st[i]){ icon = '✓'; cls = 'ok'; }
+      else if(i === 4 && G.groundings > 0){ icon = '✗'; cls = 'bad'; }
+      else if((i === 0 || i === 5) && st[i]){ icon = '◆'; cls = 'ok'; }
+      li.className = cls;
+      li.innerHTML = '<i>' + icon + '</i><span>' + g + '</span>';
+      ul.appendChild(li);
+    });
+    $('missionPct').textContent = st.filter(Boolean).length + ' / 6';
+  }
+  /* hold + ship */
+  goldCells.forEach((c, i) => { c.className = 'cell' + (i < P.gold ? ' full' : ''); });
+  $('goldCount').textContent = P.gold + ' BARS';
+  const load = loadOf();
+  $('loadBar').firstElementChild.style.width = clamp(load * 100, 0, 100) + '%';
+  $('loadBar').className = 'bar' + (load > 0.95 ? ' bad' : load > 0.8 ? ' warn' : '');
+  $('loadVal').textContent = Math.round(load * 100) + '%';
+  $('hullBar').firstElementChild.style.width = clamp(P.hull, 0, 100) + '%';
+  $('hullBar').className = 'bar' + (P.hull < 30 ? ' bad' : P.hull < 60 ? ' warn' : '');
+  $('hullVal').textContent = Math.round(P.hull) + '%';
+  $('floodBar').firstElementChild.style.width = clamp(P.flood, 0, 100) + '%';
+  $('floodBar').className = 'bar' + (P.flood > 40 ? ' bad' : P.flood > 12 ? ' warn' : '');
+  $('floodVal').textContent = Math.round(P.flood) + '%';
+  $('gunsVal').textContent = P.gunsSide + ' / 8';
+  $('crewS').textContent = P.crewS; $('crewG').textContent = P.crewG; $('crewP').textContent = P.crewP;
+  $('crewFree').textContent = 24 - (P.crewS + P.crewG + P.crewP);
+  $('shipState').textContent = P.flood > 55 ? 'SINKING' : P.flood > 15 ? 'TAKING WATER' : P.hull < 55 ? 'HARD PRESSED' : 'SOUND';
+  /* lamps */
+  const lamp = (id, on, cls) => { const el = $(id); el.className = 'lamp' + (on ? ' on ' + (cls || '') : ''); };
+  lamp('lampHeel', P.heel > 0.62, P.heel > 0.85 ? 'red' : '');
+  lamp('lampWater', P.flood > 8, P.flood > 40 ? 'red' : '');
+  lamp('lampBecalmed', P.speed < 12 && P.sail > 0.15, '');
+  lamp('lampPort', P.rlL <= 0, 'teal');
+  lamp('lampStbd', P.rlR <= 0, 'teal');
+  lamp('lampEnemy', enemies.some(e => !e.dead && Math.hypot(e.x - P.x, e.y - P.y) < 300), 'red');
+  lamp('lampSail', P.sail > 0.9, 'teal');
+  lamp('lampStorm', G.timeLeft < 60, 'red');
+  /* gauges */
+  const kn = P.speed * 0.09;
+  $('gSpeed').textContent = kn.toFixed(1);
+  $('gSpeedBar').style.width = clamp(kn / 14 * 100, 0, 100) + '%';
+  $('gHeel').textContent = Math.round(P.heel * 100);
+  $('gHeelBar').style.width = clamp(P.heel * 100, 0, 100) + '%';
+  $('gLoad').textContent = Math.round(load * 100);
+  $('gLoadBar').style.width = clamp(load * 100, 0, 100) + '%';
+  $('gHull').textContent = Math.round(P.hull);
+  $('gHullBar').style.width = clamp(P.hull, 0, 100) + '%';
+  $('gWind').textContent = Math.round(G.windSpeed);
+  $('gWindBar').style.width = clamp(G.windSpeed / 26 * 100, 0, 100) + '%';
+  const nm = (Math.hypot(DEST.x - P.x, DEST.y - P.y) / 200).toFixed(1);
+  $('mapSub').textContent = 'BANDA NEIRA ' + nm + ' NM · WIND FROM THE ' + compassName(G.windFrom);
+  const banner = $('legBanner');
+  banner.textContent = 'LEG ' + (G.leg + 1) + ' — ' + LEG_NAMES[G.leg];
+  banner.style.opacity = (G.legBannerT > 0 && !G.over) ? 1 : 0;
+}
+function renderAll(){ drawSea(); drawMinimap(); renderHUD(); }
+
+/* ================= end screen ================= */
+function showEnd(win, why, isBest){
+  $('endTitle').innerHTML = win ? 'WHAT HAPPENED <span>— VOYAGE COMPLETE</span>'
+    : why === 'storm' ? 'WHAT HAPPENED <span>— THE STORM TOOK HER</span>'
+    : 'WHAT HAPPENED <span>— SHE WENT DOWN</span>';
+  $('endSub').textContent = win
+    ? 'Into Banda Neira with the gold counted and the storm astern. The Banda Run, told plain.'
+    : why === 'storm' ? 'The black wall caught her in open water. The gold sleeps with the ship.'
+    : 'She fought, she leaked, she rolled — and the Banda Sea keeps her gold.';
+  const tiles = [
+    ['FINAL SCORE', fmt(G.finalScore)],
+    ['GOLD ' + (win ? 'DELIVERED' : 'ABOARD'), Math.floor(P.gold) + ' BARS'],
+    ['HULL LEFT', Math.round(P.hull) + '%'],
+    ['TIME LEFT', mmss(G.timeLeft)],
+    ['SHIPS SUNK', G.sunk],
+    ['POSTS CALLED', G.postsCalled + ' / 2'],
+    ['GROUNDINGS', G.groundings],
+    ['CLEAN TURNS', G.cleanTurns]
+  ];
+  $('tiles').innerHTML = tiles.map(t => '<div class="tile"><div class="k">' + t[0] + '</div><div class="v">' + t[1] + '</div></div>').join('');
+  const maxLeg = Math.max(1, ...G.legScores);
+  $('legBars').innerHTML = G.legScores.map((s, i) =>
+    '<div class="legbar"><span>LEG ' + (i+1) + '</span><div class="track"><i style="width:' + clamp(s / maxLeg * 100, 0, 100) + '%"></i></div><span class="val">' + fmt(s) + '</span></div>').join('');
+  const stamp = $('gradeStamp');
+  stamp.textContent = G.grade;
+  const col = G.grade === 'S' ? '#b8860b' : (G.grade === 'A' || G.grade === 'B') ? '#1f8a80' : '#d4452b';
+  stamp.style.color = col; stamp.style.borderColor = col;
+  $('bestStamp').style.display = isBest ? 'block' : 'none';
+  drawEndChart();
+  $('endWrap').style.display = 'flex';
+}
+function drawEndChart(){
+  const c = ectx, W = endChart.width, H = endChart.height;
+  c.clearRect(0, 0, W, H);
+  c.fillStyle = '#0e4a47'; c.fillRect(0, 0, W, H);
+  const sc = Math.min(W / WORLD.w, H / WORLD.h) * 0.94;
+  const ox = (W - WORLD.w * sc) / 2, oy = (H - WORLD.h * sc) / 2;
+  const X = x => ox + x * sc, Y = y => oy + y * sc;
+  for(const isl of ISLANDS){ c.fillStyle = '#7a6a44'; c.beginPath(); c.arc(X(isl.x), Y(isl.y), Math.max(2, isl.r * sc), 0, TAU); c.fill(); }
+  c.strokeStyle = 'rgba(240,228,196,.4)'; c.lineWidth = 1.4; c.setLineDash([5, 5]);
+  c.beginPath(); ROUTE.forEach((pt, i) => { if(i === 0) c.moveTo(X(pt.x), Y(pt.y)); else c.lineTo(X(pt.x), Y(pt.y)); }); c.stroke(); c.setLineDash([]);
+  if(G.path.length > 1){
+    c.strokeStyle = '#f2a93b'; c.lineWidth = 2.2;
+    c.beginPath(); G.path.forEach((pt, i) => { if(i === 0) c.moveTo(X(pt.x), Y(pt.y)); else c.lineTo(X(pt.x), Y(pt.y)); }); c.stroke();
+  }
+  for(const s of G.events.sinks){
+    c.strokeStyle = '#d4452b'; c.lineWidth = 2.4;
+    c.beginPath(); c.moveTo(X(s.x) - 5, Y(s.y) - 5); c.lineTo(X(s.x) + 5, Y(s.y) + 5); c.moveTo(X(s.x) + 5, Y(s.y) - 5); c.lineTo(X(s.x) - 5, Y(s.y) + 5); c.stroke();
+  }
+  for(const gpos of G.events.grounds){
+    c.fillStyle = '#f2a93b';
+    c.beginPath(); c.moveTo(X(gpos.x), Y(gpos.y) - 6); c.lineTo(X(gpos.x) + 5, Y(gpos.y) + 4); c.lineTo(X(gpos.x) - 5, Y(gpos.y) + 4); c.closePath(); c.fill();
+  }
+  c.fillStyle = '#f7efd6'; c.beginPath(); c.arc(X(START.x), Y(START.y), 4, 0, TAU); c.fill();
+  c.fillStyle = '#1f8a80'; c.beginPath(); c.arc(X(DEST.x), Y(DEST.y), 5.5, 0, TAU); c.fill();
+  c.lineWidth = 1.6; c.strokeStyle = '#f0e4c4'; c.stroke();
+  c.font = '800 11px "Barlow Condensed", sans-serif'; c.fillStyle = '#f0e4c4';
+  c.fillText('THE START', X(START.x) + 8, Y(START.y) + 4);
+  c.fillText('BANDA NEIRA', X(DEST.x) - 74, Y(DEST.y) + 4);
+  c.fillStyle = '#d4452b'; c.fillText('✕ SUNK', 10, H - 10);
+  c.fillStyle = '#f2a93b'; c.fillText('▲ AGROUND', 62, H - 10);
+  c.fillStyle = '#f0e4c4'; c.fillText('— THE VOYAGE', 140, H - 10);
+}
+
+/* ================= dossier hooks ================= */
+function baseShotPose(){
+  G.shot = true;
+  G.toastT = 0; $('toast').style.opacity = 0;
+  G.legBannerT = 0;
+}
+function runShot(n){
+  resetGame();
+  baseShotPose();
+  if(n === 1){
+    P.x = 1750; P.y = 900; P.h = Math.atan2(700 - 900, 2150 - 1750);
+    P.gold = 34; P.hull = 84; P.sail = 0.8; P.speed = 104; P.heel = 0.58;
+    G.score = 2206; G.leg = 1; G.legStartScore = 1200; G.legScores = [1200, 0, 0];
+    G.timeLeft = 246; G.postsSeen = [true, false]; G.postsCalled = 1;
+    G.path = [ {x:260,y:1560}, {x:900,y:1300}, {x:1250,y:1080}, {x:1750,y:900} ];
+    const base = ENEMY_TYPES.voc;
+    enemies = [{ type:'voc', name:base.name, hull:base.hull, maxHull:base.hull, speed:base.speed, pow:base.pow, color:base.color,
+      x: 2140, y: 640, h: -2.2, fireT: 3, fleeT: 0, dead: false, sinkT: 0 }];
+    setRadio('leg2');
+  }
+  else if(n === 2){
+    P.x = 1500; P.y = 1000; P.h = -0.3; P.sail = 0.85; P.speed = 118; P.heel = 0.66;
+    G.score = 1480; G.timeLeft = 288; G.leg = 1; G.legStartScore = 900; G.legScores = [900, 0, 0];
+    G.postsSeen = [true, false]; G.postsCalled = 1;
+    const mk = (type, side) => {
+      const base = ENEMY_TYPES[type];
+      const dir = P.h + side * Math.PI/2;
+      return { type, name: base.name, hull: base.hull, maxHull: base.hull, speed: base.speed, pow: base.pow, color: base.color,
+        x: P.x + Math.cos(dir) * 190, y: P.y + Math.sin(dir) * 190, h: P.h + 0.2, fireT: 3, fleeT: 0, dead: false, sinkT: 0 };
+    };
+    enemies = [ mk('voc', -1), mk('perahu', 1) ];
+    P.flashL = 0.5; P.flashR = 0.5;
+    P.rlL = reloadTime(); P.rlR = reloadTime();
+    for(const side of [-1, 1]){
+      const dir = P.h + side * Math.PI/2;
+      for(let i = 0; i < 10; i++){
+        const a = dir + Math.sin(i * 2.3) * 0.4, r = 20 + i * 7;
+        parts.push({ kind:'smoke', x: P.x + Math.cos(a) * r, y: P.y + Math.sin(a) * r, vx: 0, vy: 0, life: 0.9, max: 0.9, r: 6 + (i % 4) * 2 });
+      }
+    }
+    G.path = [ {x:260,y:1560}, {x:900,y:1300}, {x:1250,y:1080}, {x:1500,y:1000} ];
+    setRadio('enemy');
+  }
+  else if(n === 3){
+    P.x = POSTS[0].x; P.y = POSTS[0].y; P.h = -0.5; P.speed = 0; P.sail = 0.3;
+    G.score = 1650; G.timeLeft = 262; P.hull = 92;
+    G.path = [ {x:260,y:1560}, {x:900,y:1300}, {x:1250,y:1080} ];
+    openCards(0);
+    $('toast').style.opacity = 0;
+  }
+  else if(n === 4){
+    P.x = DEST.x - 60; P.y = DEST.y + 30; P.h = -0.6; P.sail = 0.7; P.speed = 62; P.heel = 0.4;
+    P.gold = 40; P.hull = 84;
+    G.score = 5000; G.timeLeft = 193; G.sunk = 2; G.cleanTurns = 3;
+    G.postsCalled = 2; G.postsSeen = [true, true];
+    G.leg = 2; G.legStartScore = 3800; G.legScores = [2100, 1700, 0];
+    G.events.sinks = [ {x:1900,y:640}, {x:2480,y:430} ];
+    G.path = ROUTE.map(pt => ({ x: pt.x, y: pt.y }));
+    G.bestBefore = 20000;
+    endVoyage(true, 'arrived');   /* 5000 + 40×400 + 84×8 + 193×3 + 2×300 = 22,851 · grade A */
+  }
+  renderAll();
+}
+window.GOLDWAKE = {
+  runShot,
+  state(){ return { phase: G.phase, over: G.over, win: G.win, finalScore: G.finalScore, grade: G.grade,
+    score: Math.round(G.score), gold: P.gold, hull: Math.round(P.hull), sunk: G.sunk,
+    timeLeft: Math.round(G.timeLeft), leg: G.leg, postsCalled: G.postsCalled, groundings: G.groundings }; },
+  autopilot(v){ G.autopilot = !!v; if(v) G.shot = false; },
+  timeWarp(v){ G.warp = clamp(v || 1, 1, 8); },
+  reset(){ resetGame(); G.shot = false; renderAll(); },
+  version: 3
+};
+
+/* ================= main loop ================= */
+let lastTs = 0;
+function frame(ts){
+  requestAnimationFrame(frame);
+  const now = ts / 1000;
+  let dt = Math.min(0.05, lastTs ? now - lastTs : 0.016);
+  lastTs = now;
+  if(!G.shot){
+    const steps = Math.max(1, Math.round(G.warp));
+    for(let i = 0; i < steps; i++) update(dt);
+  }
+  renderAll();
+}
+resetGame();
+renderAll();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
