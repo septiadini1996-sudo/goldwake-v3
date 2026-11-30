@@ -1,8 +1,8 @@
 # GOLDWAKE: The Banda Run
 
-[![make.fun](https://make.fun/badge/best-pirate-game-20261130-1000.svg)](https://make.fun/bounty/best-pirate-game-20261130-1000)
-[![rank](https://make.fun/badge/best-pirate-game-20261130-1000/rank.svg)](https://make.fun/bounty/best-pirate-game-20261130-1000)
-[![reward](https://make.fun/badge/best-pirate-game-20261130-1000/reward.svg)](https://make.fun/bounty/best-pirate-game-20261130-1000)
+[![make.fun · best-pirate-game-20261130-1000](https://make.fun/badge/best-pirate-game-20261130-1000.svg)](https://make.fun/bounty/best-pirate-game-20261130-1000?utm_source=github&utm_medium=readme&utm_campaign=best-pirate-game-20261130-1000)
+[![rank](https://make.fun/badge/best-pirate-game-20261130-1000/septiadini1996-sudo/goldwake-v3/rank.svg)](https://make.fun/bounty/best-pirate-game-20261130-1000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-pirate-game-20261130-1000)
+[![reward](https://make.fun/badge/best-pirate-game-20261130-1000/septiadini1996-sudo/goldwake-v3/reward.svg)](https://make.fun/bounty/best-pirate-game-20261130-1000?utm_source=github&utm_medium=readme&utm_campaign=best-pirate-game-20261130-1000)
 
 A 2D top-down sailing game set in the Banda Sea in 1667. Your pinisi carries
 40 bars of gold — and the gold is also the ballast. Sail three legs to Banda
